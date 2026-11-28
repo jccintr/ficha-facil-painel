@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/700.css";
+
+/* modo escuro por classe (.dark no <html>), controlado pelo menu de tema e lembrado em localStorage */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Paleta tirada do ícone do app: laranja da ficha (#D9480F) e a tinta do "FF" (#1F1B16).
+  Modo claro com contraste alto: texto em tinta, campos com borda de tinta e laranja escurecido para texto.
+*/
+:root {
+  --bancada: #e4e6e8;      /* fundo da página: cinza frio, para o papel branco saltar */
+  --papel: #ffffff;        /* superfícies */
+  --papel-2: #f1f2f4;
+  --tinta: #1f1b16;        /* texto e bordas fortes */
+  --tinta-2: #45403a;      /* texto secundário (≈ 10:1 no branco) */
+  --fio: #c3c7cc;          /* bordas leves */
+  --laranja: #d9480f;      /* preenchimentos da marca */
+  --laranja-forte: #b93c0b;
+  --laranja-texto: #a63a0c;/* laranja para texto pequeno (AA no branco) */
+  --laranja-suave: #ffe4d6;
+  --sobre-laranja: #ffffff;
+  --perigo: #b3261e;
+  --perigo-suave: #fde3e0;
+  --ok: #1e6f30;
+  --ok-suave: #dcf2e1;
+  --aviso: #7d4400;
+  --aviso-suave: #fdecc8;
+  --foco: #1f1b16;
+  --menu: #1f1b16;         /* barra lateral em tinta nos dois temas */
+  --menu-texto: #f5f1ec;
+  --menu-suave: #b9b1a8;
+}
+
+.dark {
+  --bancada: #121110;
+  --papel: #1d1b19;
+  --papel-2: #282522;
+  --tinta: #f5f1ec;
+  --tinta-2: #c4bcb2;
+  --fio: #3d3833;
+  --laranja: #f05a1a;
+  --laranja-forte: #ff7a3d;
+  --laranja-texto: #ff8f5e;
+  --laranja-suave: #3a1e10;
+  --sobre-laranja: #ffffff;
+  --perigo: #ff8a80;
+  --perigo-suave: #3d1714;
+  --ok: #7fd897;
+  --ok-suave: #12301b;
+  --aviso: #f3b64e;
+  --aviso-suave: #3a2a0d;
+  --foco: #ff8f5e;
+  --menu: #0b0a09;
+  --menu-texto: #f5f1ec;
+  --menu-suave: #a39b91;
+}
+
+@theme inline {
+  --color-bancada: var(--bancada);
+  --color-papel: var(--papel);
+  --color-papel-2: var(--papel-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-fio: var(--fio);
+  --color-laranja: var(--laranja);
+  --color-laranja-forte: var(--laranja-forte);
+  --color-laranja-texto: var(--laranja-texto);
+  --color-laranja-suave: var(--laranja-suave);
+  --color-sobre-laranja: var(--sobre-laranja);
+  --color-perigo: var(--perigo);
+  --color-perigo-suave: var(--perigo-suave);
+  --color-ok: var(--ok);
+  --color-ok-suave: var(--ok-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-menu: var(--menu);
+  --color-menu-texto: var(--menu-texto);
+  --color-menu-suave: var(--menu-suave);
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html { background: var(--bancada); color: var(--tinta); }
+body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+/* títulos: Archivo estreita e pesada, como letreiro de barraca */
+.titulo { font-stretch: 72%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.02; }
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* ------- a ficha impressa ------- */
+.ficha {
+  font-family: var(--font-mono);
+  background: #fff;            /* papel térmico é branco nos dois temas */
+  color: #1f1b16;
+  /* serrilhado do corte da impressora na borda de baixo */
+  --dente: 7px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--dente) * 2) var(--dente) repeat-x,
+        linear-gradient(#000 0 0) top / 100% calc(100% - var(--dente)) no-repeat;
+}
+.picote { background-image: linear-gradient(90deg, currentColor 50%, transparent 0); background-size: 10px 2px; height: 2px; }
+
+/* a ficha sai da fenda uma vez, ao abrir a tela */
+@keyframes imprimir { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+.imprimindo { animation: imprimir 1.6s steps(24, end) both; }
+@media (prefers-reduced-motion: reduce) { .imprimindo { animation: none; } }
+
+/* dígito novo do código "tinge" a ficha */
+@keyframes tinta { from { color: var(--laranja); } to { color: inherit; } }
+.tingir { animation: tinta .5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tingir { animation: none; } }
